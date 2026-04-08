@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+scikit-learn
+transformers
+torch
+nltk
+spacy
+pandas
+numpy
+requests
+python-dotenv
+pytest
+httpx
+slowapi
+google-genai

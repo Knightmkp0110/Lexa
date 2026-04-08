@@ -1,0 +1,13 @@
+@echo off
+echo Cleaning up corrupted venv...
+if exist lexa_env rmdir /S /Q lexa_env
+
+echo Rebuilding fresh lexa_env...
+python -m venv lexa_env
+call lexa_env\Scripts\activate.bat
+
+echo Installing dependencies...
+pip install -r requirements.txt
+
+echo Booting Lexa Engine...
+uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000

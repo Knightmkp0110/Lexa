@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: lexa-backend
+    env: python
+    region: ohio
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt && python -m spacy download en_core_web_sm
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: VIRUSTOTAL_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:///./data/lexa.db
+    disk:
+      name: lexa-database
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
